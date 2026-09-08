@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TDE3.MainPage"
+             Title="Minhas Tarefas">
+
+    <Grid Padding="20"
+          RowSpacing="15">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0"
+               Text="Minhas Tarefas"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Grid Grid.Row="1"
+              ColumnSpacing="10">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Entry x:Name="TarefaEntry"
+                   Grid.Column="0"
+                   Placeholder="Digite uma tarefa..." />
+
+            <Button Grid.Column="1"
+                    Text="Adicionar"
+                    Clicked="AdicionarTarefa_Clicked" />
+
+        </Grid>
+
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout x:Name="ListaTarefas"
+                                 Spacing="10" />
+        </ScrollView>
+
+        <Label Grid.Row="3"
+               x:Name="ContadorLabel"
+               Text="0 de 0 tarefas concluídas"
+               HorizontalOptions="Center"
+               FontSize="16" />
+
+    </Grid>
+
+</ContentPage>
